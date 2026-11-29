@@ -2,6 +2,9 @@ import './App.css'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Login from './pages/login'
 import Register from './pages/register'
+import ClientDashboard from './pages/client/dashboard'
+import FreelancerDashboard from './pages/freelancer/dashboard'
+import AdminDashboard from './pages/admin/dashboard'
 
 function App() {
   return (
@@ -9,12 +12,12 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
-
-        <Route path="/client/dashboard" element={<h1>Client Dashboard</h1>} />
-        <Route path="/freelancer/dashboard" element={<h1>Freelancer Dashboard</h1>} />
-        <Route path="/admin/dashboard" element={<h1>Admin Dashboard</h1>} />
+        <Route path="/client/dashboard" element={<ClientDashboard/>} />
+        <Route path="/freelancer/dashboard" element={<FreelancerDashboard />} />
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
       </Routes>
     </BrowserRouter>
-  );
+  )
 }
-export default App;
+
+export default App

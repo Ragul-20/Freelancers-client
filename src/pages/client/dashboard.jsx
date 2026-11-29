@@ -1,9 +1,12 @@
+
+import { useState } from "react";
+
 function ClientDashboard() {
-    return (
-        <>
-        <h1>ClientDashboard</h1>
-        </>
-    );
+  return (
+    <>
+    ClientDashboard
+    </>
+  );
 }
 
 export default ClientDashboard;

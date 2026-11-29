@@ -1,8 +1,11 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useNavigate } from "react-router-dom";
 import { registerSchema } from "./components/forschema/registerschema";
 
 function Register() {
+  const navigate = useNavigate();
+
   const { register, handleSubmit, watch, formState: { errors } } = useForm({
     resolver: zodResolver(registerSchema),
     defaultValues: { role: "client" },
@@ -11,8 +14,9 @@ function Register() {
   const role = watch("role");
 
   function handleRegister(data) {
-    alert(`Welcome ${data.name}! Registration successful.`);
+    alert(`${data.role} registration form validated successfully!`);
     console.log(data);
+    navigate("/");
   }
 
   return (
@@ -89,8 +93,11 @@ function Register() {
         </div>
 
         <button type="submit" className="w-full bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700">Register</button>
+
+        <p className="text-center text-sm text-gray-500">Already have an account? <a href="/login" className="text-blue-600 font-semibold">Login</a></p>
       </form>
     </div>
   );
 }
+
 export default Register;

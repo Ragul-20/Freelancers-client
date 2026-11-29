@@ -8,40 +8,43 @@ function Login() {
   const navigate = useNavigate();
 
   function handleLogin(data) {
-    const adminEmail = "ragul.s2025aids@sece.ac.in";
-    const adminPassword = "Ragul@1234";
+    const demoUsers = [
+      { email: "client@example.com", password: "Client123", role: "client" },
+      { email: "freelancer@example.com", password: "Freelancer123", role: "freelancer" },
+      { email: "admin@example.com", password: "Admin12345", role: "admin" },
+    ];
 
-    if (data.email === adminEmail && data.password === adminPassword) {
-      const adminUser = { name: "Admin", email: adminEmail, role: "admin" };
-      localStorage.setItem("loggedInUser", JSON.stringify(adminUser));
-      navigate("/admin/dashboard");
-      return;
-    }
-
-    const users = JSON.parse(localStorage.getItem("users") || "[]");
-
-    const user = users.find((user) => user.email === data.email && user.password === data.password);
+    const user = demoUsers.find((user) => user.email === data.email && user.password === data.password && user.role === data.role);
 
     if (!user) {
-      alert("Invalid email or password.");
+      alert("Invalid credentials or role!");
       return;
     }
 
-    localStorage.setItem("loggedInUser", JSON.stringify(user));
-
+    alert(`${user.role} login successful!`);
     if (user.role === "client") {
       navigate("/client/dashboard");
     } else if (user.role === "freelancer") {
       navigate("/freelancer/dashboard");
+    } else if (user.role === "admin") {
+      navigate("/admin/dashboard");
     }
   }
-
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
       <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
         <h1 className="text-2xl font-bold text-blue-500 text-center mb-6">Welcome To Collabio</h1>
 
         <form onSubmit={handleSubmit(handleLogin)}>
+          <label className="block mb-2">Role</label>
+          <select {...register("role", { required: "Please select a role" })} className="w-full border p-2 rounded mb-2">
+            <option value="">Select Role</option>
+            <option value="client">Client</option>
+            <option value="freelancer">Freelancer</option>
+            <option value="admin">Admin</option>
+          </select>
+          <p className="text-red-500 text-sm mb-3">{errors.role?.message}</p>
+
           <label className="block mb-2">Email</label>
           <input {...register("email", { required: "Email is required", pattern: { value: /^\S+@\S+\.\S+$/, message: "Enter a valid email" } })} type="email" placeholder="Enter your email" className="w-full border p-2 rounded mb-2" />
           <p className="text-red-500 text-sm mb-3">{errors.email?.message}</p>
@@ -50,7 +53,10 @@ function Login() {
           <input {...register("password", { required: "Password is required", minLength: { value: 8, message: "Password must be at least 8 characters" } })} type={showPassword ? "text" : "password"} placeholder="Enter your password" className="w-full border p-2 rounded mb-2" />
           <p className="text-red-500 text-sm mb-3">{errors.password?.message}</p>
 
-          <label className="flex items-center gap-2 mb-4"><input type="checkbox" checked={showPassword} onChange={() => setShowPassword(!showPassword)} /> Show Password</label>
+          <label className="flex items-center gap-2 mb-4">
+            <input type="checkbox" checked={showPassword} onChange={() => setShowPassword(!showPassword)} />
+            Show Password
+          </label>
 
           <button type="submit" className="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Login</button>
         </form>
