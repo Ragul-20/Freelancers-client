@@ -10,12 +10,12 @@ function ClientDashboard() {
     <div className="min-h-screen bg-gray-100 flex">
 
       <aside className="w-64 bg-white border-r p-6 hidden md:block">
-        <h1 className="text-2xl font-bold text-indigo-600 mb-1">Collabio</h1>
+        <h1 className="text-2xl font-bold text-red-600 mb-1">Collabio</h1>
         <p className="text-sm text-gray-500 mb-8">Client Workspace</p>
 
         <nav className="space-y-2">
           {menu.map((item) => (
-            <button key={item} onClick={() => setActivePage(item)} className={`w-full text-left p-3 rounded-lg ${activePage === item ? "bg-indigo-600 text-white" : "text-gray-600 hover:bg-gray-100"}`}>
+            <button key={item} onClick={() => setActivePage(item)} className={`w-full text-left p-3 rounded-lg ${activePage === item ? "bg-red-600 text-white" : "text-gray-600 hover:bg-gray-100"}`}>
               {item}
             </button>
           ))}
@@ -29,7 +29,7 @@ function ClientDashboard() {
             <p className="text-gray-500 mt-1">Welcome to your Collabio workspace.</p>
           </div>
 
-          <button className="bg-indigo-600 text-white px-5 py-3 rounded-lg hover:bg-indigo-700">
+          <button className="bg-red-600 text-white px-5 py-3 rounded-lg hover:bg-red-700">
             + Post a Project
           </button>
         </div>
@@ -38,7 +38,7 @@ function ClientDashboard() {
           <div className="bg-white border rounded-2xl p-10 text-center">
             <h3 className="text-xl font-semibold text-gray-800">Welcome to Collabio!</h3>
             <p className="text-gray-500 mt-2">You haven't created any projects yet.</p>
-            <button className="mt-6 bg-indigo-600 text-white px-5 py-3 rounded-lg hover:bg-indigo-700">
+            <button className="mt-6 bg-red-600 text-white px-5 py-3 rounded-lg hover:bg-red-700">
               Create Your First Project
             </button>
           </div>

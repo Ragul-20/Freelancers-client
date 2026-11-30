@@ -2,7 +2,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router-dom";
 import { registerSchema } from "./components/forschema/registerschema";
-
 function Register() {
   const navigate = useNavigate();
 
@@ -12,17 +11,43 @@ function Register() {
   });
 
   const role = watch("role");
+  async function handleRegister(data) {
+    try {
+      const response = await fetch("http://localhost:5001/api/users/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          ...data,
+          age: Number(data.age)
+        })
+      });
 
-  function handleRegister(data) {
-    alert(`${data.role} registration form validated successfully!`);
-    console.log(data);
-    navigate("/");
+      const result = await response.json();
+
+      if (!response.ok) {
+        alert(result.message || "Registration failed");
+        return;
+      }
+
+      alert("Registration successful!");
+      navigate("/");
+
+    } catch (error) {
+      console.log(error);
+      alert("Server connection failed");
+    }
   }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
       <form onSubmit={handleSubmit(handleRegister)} className="bg-white p-8 rounded-xl shadow-md w-full max-w-md space-y-4">
-        <h1 className="text-2xl font-bold text-center text-blue-600">Welcome to Collabio</h1>
+
+        <h1 className="text-2xl font-bold text-center text-red-600">
+          Welcome to Collabio
+        </h1>
+
         <h2 className="text-xl font-semibold text-center">Register</h2>
 
         <div>
@@ -92,9 +117,15 @@ function Register() {
           <p className="text-red-500 text-sm">{errors.confirmPassword?.message}</p>
         </div>
 
-        <button type="submit" className="w-full bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700">Register</button>
+        <button type="submit" className="w-full bg-red-600 text-white p-2 rounded-lg hover:bg-red-700">
+          Register
+        </button>
 
-        <p className="text-center text-sm text-gray-500">Already have an account? <a href="/login" className="text-blue-600 font-semibold">Login</a></p>
+        <p className="text-center text-sm text-gray-500">
+          Already have an account?{" "}
+          <a href="/login" className="text-red-600 font-semibold">Login</a>
+        </p>
+
       </form>
     </div>
   );

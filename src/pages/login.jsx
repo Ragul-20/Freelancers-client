@@ -7,33 +7,41 @@ function Login() {
   const { register, handleSubmit, formState: { errors } } = useForm();
   const navigate = useNavigate();
 
-  function handleLogin(data) {
-    const demoUsers = [
-      { email: "client@example.com", password: "Client123", role: "client" },
-      { email: "freelancer@example.com", password: "Freelancer123", role: "freelancer" },
-      { email: "admin@example.com", password: "Admin12345", role: "admin" },
-    ];
+async function handleLogin(data) {
+    try {
+        const response = await fetch("http://localhost:5001/api/users/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
 
-    const user = demoUsers.find((user) => user.email === data.email && user.password === data.password && user.role === data.role);
+        const result = await response.json();
 
-    if (!user) {
-      alert("Invalid credentials or role!");
-      return;
+        if (!response.ok) {
+            alert(result.message);
+            return;
+        }
+
+        alert(`${result.role} login successful!`);
+
+        if (result.role === "client") {
+            navigate("/client/dashboard");
+        } else if (result.role === "freelancer") {
+            navigate("/freelancer/dashboard");
+        } else if (result.role === "admin") {
+            navigate("/admin/dashboard");
+        }
+
+    } catch (error) {
+        alert("Server connection failed");
     }
-
-    alert(`${user.role} login successful!`);
-    if (user.role === "client") {
-      navigate("/client/dashboard");
-    } else if (user.role === "freelancer") {
-      navigate("/freelancer/dashboard");
-    } else if (user.role === "admin") {
-      navigate("/admin/dashboard");
-    }
-  }
+}
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
       <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
-        <h1 className="text-2xl font-bold text-blue-500 text-center mb-6">Welcome To Collabio</h1>
+        <h1 className="text-2xl font-bold text-red-500 text-center mb-6">Welcome To Collabio</h1>
 
         <form onSubmit={handleSubmit(handleLogin)}>
           <label className="block mb-2">Role</label>
@@ -58,10 +66,10 @@ function Login() {
             Show Password
           </label>
 
-          <button type="submit" className="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Login</button>
+          <button type="submit" className="w-full bg-red-500 text-white p-2 rounded hover:bg-red-600">Login</button>
         </form>
 
-        <p className="text-center mt-5 text-sm text-gray-500">Don't have an account? <a href="/register" className="text-blue-500 font-semibold">Sign up</a></p>
+        <p className="text-center mt-5 text-sm text-gray-500">Don't have an account? <a href="/register" className="text-red-500 font-semibold">Sign up</a></p>
       </div>
     </div>
   );

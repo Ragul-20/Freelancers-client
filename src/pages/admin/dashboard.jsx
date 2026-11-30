@@ -9,7 +9,7 @@ function AdminDashboard() {
         <div className="min-h-screen bg-gray-100 flex">
 
             <aside className="w-64 bg-white border-r p-6 hidden md:block">
-                <h1 className="text-2xl font-bold text-indigo-600 mb-1">Collabio</h1>
+                <h1 className="text-2xl font-bold text-red-600 mb-1">Collabio</h1>
                 <p className="text-sm text-gray-500 mb-8">Admin Panel</p>
 
                 <nav className="space-y-2">
@@ -17,7 +17,7 @@ function AdminDashboard() {
                         <button
                             key={item}
                             onClick={() => setActivePage(item)}
-                            className={`w-full text-left p-3 rounded-lg ${activePage === item ? "bg-indigo-600 text-white" : "text-gray-600 hover:bg-gray-100"}`}
+                            className={`w-full text-left p-3 rounded-lg ${activePage === item ? "bg-red-600 text-white" : "text-gray-600 hover:bg-gray-100"}`}
                         >
                             {item}
                         </button>
