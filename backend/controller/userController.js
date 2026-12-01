@@ -1,4 +1,5 @@
 const User = require("../models/user");
+const bcrypt = require("bcryptjs");
 
 const registerUser = async (req, res) => {
     try {
@@ -13,10 +14,12 @@ const registerUser = async (req, res) => {
             });
         }
 
+        const hashedPassword = await bcrypt.hash(password, 10);
+
         const data = new User({
             name,
             email,
-            password,
+            password: hashedPassword,
             age,
             role,
             skills,
@@ -32,27 +35,25 @@ const registerUser = async (req, res) => {
         });
 
     } catch (error) {
+        console.log(error);
         res.status(500).json({
             success: false,
-            message: "Registration failed"
+            message: error.message
         });
     }
-};
-
+}; 
 const loginUser = async (req, res) => {
     try {
         const { email, password, role } = req.body;
-
         const user = await User.findOne({ email, role });
-
         if (!user) {
             return res.status(400).json({
                 success: false,
                 message: "Invalid email or role"
             });
         }
-
-        if (password !== user.password) {
+        const validpassword = await bcrypt.compare(password, user.password);
+        if (!validpassword) {
             return res.status(400).json({
                 success: false,
                 message: "Invalid password"
@@ -63,11 +64,14 @@ const loginUser = async (req, res) => {
             message: "Login successful",
             role: user.role
         });
+
     } catch (error) {
+        console.log(error);
         res.status(500).json({
             success: false,
-            message: "Login failed"
+            message: error.message
         });
     }
 };
+
 module.exports = { registerUser, loginUser };

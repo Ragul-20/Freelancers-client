@@ -1,11 +1,7 @@
-
 import { useState } from "react";
-
 function FreelancerDashboard() {
     const [activePage, setActivePage] = useState("Overview");
-
     const menu = ["Overview", "My Projects", "Proposals", "Messages", "Settings"];
-
     return (
         <div className="min-h-screen bg-gray-100 flex">
 

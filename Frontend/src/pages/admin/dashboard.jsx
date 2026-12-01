@@ -1,10 +1,7 @@
 import { useState } from "react";
-
 function AdminDashboard() {
     const [activePage, setActivePage] = useState("Overview");
-
     const menu = ["Overview", "Users", "Reports", "Settings"];
-
     return (
         <div className="min-h-screen bg-gray-100 flex">
 
@@ -15,13 +12,8 @@ function AdminDashboard() {
                 <nav className="space-y-2">
                     {menu.map((item) => (
                         <button
-                            key={item}
-                            onClick={() => setActivePage(item)}
-                            className={`w-full text-left p-3 rounded-lg ${activePage === item ? "bg-red-600 text-white" : "text-gray-600 hover:bg-gray-100"}`}
-                        >
-                            {item}
-                        </button>
-                    ))}
+                            key={item} onClick={() => setActivePage(item)} className={`w-full text-left p-3 rounded-lg ${activePage === item ? "bg-red-600 text-white" : "text-gray-600 hover:bg-gray-100"}`}>
+                            {item}</button> ))}
                 </nav>
             </aside>
 
