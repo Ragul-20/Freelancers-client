@@ -41,7 +41,7 @@ async function handleLogin(data) {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
       <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
-        <h1 className="text-2xl font-bold text-red-500 text-center mb-6">Welcome To Collabio</h1>
+        <h1 className="text-2xl font-bold text-red-500 text-center mb-6">Welcome To Collabio..!</h1>
 
         <form onSubmit={handleSubmit(handleLogin)}>
           <label className="block mb-2">Role</label>
