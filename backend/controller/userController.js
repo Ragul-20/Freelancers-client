@@ -31,7 +31,7 @@ const registerUser = async (req, res) => {
 
         res.status(200).json({
             success: true,
-            message: "Registration successful"
+            message: "Registration successful.!"
         });
 
     } catch (error) {
@@ -49,7 +49,7 @@ const loginUser = async (req, res) => {
         if (!user) {
             return res.status(400).json({
                 success: false,
-                message: "Invalid email or role"
+                message: "Invalid email or role.."
             });
         }
         const validpassword = await bcrypt.compare(password, user.password);
