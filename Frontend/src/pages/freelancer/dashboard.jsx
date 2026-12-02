@@ -1,4 +1,5 @@
 import { useState } from "react";
+import API from "../../components/api";
 function FreelancerDashboard() {
     const [activePage, setActivePage] = useState("Overview");
     const menu = ["Overview", "My Projects", "Proposals", "Messages", "Settings"];

@@ -3,7 +3,7 @@ import { z } from "zod";
 const commonFields = {
   name: z.string().min(3, "Name must have at least 3 characters"),
   email: z.string().email("Enter a valid email address"),
-  age: z.coerce.number().min(18, "You must be at least 18").max(100, "Enter a valid age"),
+  age: z.coerce.number().min(18, "You must be at least 18"),
   password: z.string().min(8, "Password must be at least 8 characters"),
   confirmPassword: z.string().min(1, "Please confirm your password"),
 };

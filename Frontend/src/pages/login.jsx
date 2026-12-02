@@ -1,5 +1,6 @@
+
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import API from "../components/api";
 
 function Login() {
@@ -19,15 +20,23 @@ function Login() {
       const response = await API.post("/api/users/login", logindata);
 
       if (response.data.success === true) {
-        alert(`${response.data.role} login successful!`);
 
-        if (response.data.role === "client") {
+        // Store JWT token
+        localStorage.setItem("token", response.data.token);
+
+        // Store user details
+        localStorage.setItem("user", JSON.stringify(response.data.user));
+
+        alert(`${response.data.user.role} login successful!`);
+
+        // Redirect based on user role
+        if (response.data.user.role === "client") {
           navigate("/client/dashboard");
         }
-        else if (response.data.role === "freelancer") {
+        else if (response.data.user.role === "freelancer") {
           navigate("/freelancer/dashboard");
         }
-        else if (response.data.role === "admin") {
+        else if (response.data.user.role === "admin") {
           navigate("/admin/dashboard");
         }
       }
@@ -74,12 +83,14 @@ function Login() {
             Show Password
           </label>
 
-          <button type="submit" className="w-full bg-red-500 text-white p-2 rounded hover:bg-red-600">Login</button>
+          <button type="submit" className="w-full bg-red-500 text-white p-2 rounded hover:bg-red-600">
+            Login
+          </button>
 
         </form>
 
         <p className="text-center mt-5 text-sm text-gray-500">
-          Don't have an account? <a href="/register" className="text-red-500 font-semibold">Sign up</a>
+          Don't have an account? <Link to="/register" className="text-red-500 font-semibold">Sign up</Link>
         </p>
 
       </div>
