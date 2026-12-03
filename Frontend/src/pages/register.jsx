@@ -15,7 +15,7 @@ function Register() {
 
     async function onSubmit1(data) {
         try {
-            const response = await API.post("/api/users/register", {
+            const response = await API.post("/api/auth/register", {
                 ...data,
                 age: Number(data.age)
             });
@@ -26,9 +26,9 @@ function Register() {
                 alert(response.data.message || "Registration failed");
             }
         } catch (error) {
-            alert(error.response?.data?.message || "Registration failed");
-            console.log(error.response?.data);
-        }
+            console.log("Error:", error.response?.data);
+            console.log("Status:", error.response?.status);
+}
     }
 
     return (

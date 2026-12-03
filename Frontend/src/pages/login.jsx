@@ -17,19 +17,14 @@ function Login() {
     event.preventDefault();
 
     try {
-      const response = await API.post("/api/users/login", logindata);
+      const response = await API.post("/api/auth/login", logindata);
 
       if (response.data.success === true) {
 
-        // Store JWT token
         localStorage.setItem("token", response.data.token);
-
-        // Store user details
         localStorage.setItem("user", JSON.stringify(response.data.user));
 
         alert(`${response.data.user.role} login successful!`);
-
-        // Redirect based on user role
         if (response.data.user.role === "client") {
           navigate("/client/dashboard");
         }
@@ -42,8 +37,9 @@ function Login() {
       }
 
     } catch (error) {
-      alert(error.response?.data?.message || "Login failed");
-      console.log(error);
+    console.log("Error:", error.response?.data);
+    console.log("Status:", error.response?.status);
+
     }
   }
 
