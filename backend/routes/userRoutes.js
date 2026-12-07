@@ -23,4 +23,11 @@ router.get("/admin", authmiddleware, authorizedrole("admin"), (req, res) => {
     res.json({ success: true, message: "Welcome to Admin Dashboard" });
 });
 
+router.patch(
+    "/updateuserprofile",
+    authmiddleware,
+    authorizedrole("admin"),
+    updateuserprofile
+);
+
 module.exports = router;
