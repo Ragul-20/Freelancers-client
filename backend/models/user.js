@@ -15,20 +15,17 @@ const userSchema = new mongoose.Schema({
         lowercase: true,
         unique: true
     },
-
     password: {
         type: String,
         required: [true, "Password is required"],
         minlength: [8, "Password must be at least 8 characters"],
         trim: true
     },
-
     age: {
         type: Number,
         required: [true, "Age is required"],
         min: [18, "Age must be at least 18"]
     },
-
     role: {
         type: String,
         required: [true, "Role is required"],
@@ -41,7 +38,6 @@ const userSchema = new mongoose.Schema({
         type: String,
         trim: true
     },
-
     experience: {
         type: String,
         trim: true
@@ -49,6 +45,10 @@ const userSchema = new mongoose.Schema({
     portfolio: {
         type: String,
         trim: true
+    },
+    profilePhotoKey: {
+        type: String,
+        default: null
     }
 });
 

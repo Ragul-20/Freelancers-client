@@ -1,47 +1,64 @@
 
 const User = require("../models/user");
 
-const getUsers = async (req, res, next) => {
+const { PutObjectCommand, GetObjectCommand } = require("@aws-sdk/client-s3");
+const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
+
+const crypto = require("crypto");
+const s3 = require("../config/s3");
+
+
+const getusers = async (req, res) => {
     try {
         const users = await User.find().select("-password");
 
-        return res.status(200).json({
+        res.status(200).json({
             success: true,
-            message: "Data fetched successfully",
+            message: "data fetched",
             data: users
         });
 
     } catch (error) {
-        next(error);
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
     }
 };
 
-const getUserData = async (req, res, next) => {
+
+const getuserbyId = async (req, res) => {
     try {
         const userdata = await User.findById(req.user.id).select("-password");
 
         if (!userdata) {
             return res.status(404).json({
                 success: false,
-                message: "User not found"
+                message: "user not found"
             });
         }
 
-        return res.status(200).json({
+        res.status(200).json({
             success: true,
-            message: "User data fetched successfully",
+            message: "data fetched successfully",
             data: userdata
         });
 
     } catch (error) {
-        next(error);
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
     }
 };
 
-const updateuserprofile = async (req, res) => {
+
+const updateuserprofile = async (req, res, next) => {
     try {
         const { name, email, age } = req.body;
+
         const update = {};
+
         if (name !== undefined) update.name = name;
         if (email !== undefined) update.email = email;
         if (age !== undefined) update.age = age;
@@ -57,7 +74,7 @@ const updateuserprofile = async (req, res) => {
             req.user.id,
             update,
             {
-                returnDocument: "after",
+                new: true,
                 runValidators: true
             }
         ).select("-password");
@@ -65,22 +82,108 @@ const updateuserprofile = async (req, res) => {
         if (!updateduser) {
             return res.status(404).json({
                 success: false,
-                message: "User not found"
+                message: "user not found"
             });
         }
 
-        return res.status(200).json({
+        res.status(200).json({
             success: true,
-            message: "User profile updated successfully",
+            message: "data updated successfully",
             data: updateduser
         });
+
     } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: error.message
-        });
+        next(error);
     }
 };
 
 
-module.exports = { getUsers, getUserData , updateuserprofile};
+const uploadProfilePhoto = async (req, res, next) => {
+    try {
+        if (!req.file) {
+            return res.status(400).json({
+                success: false,
+                message: "Please upload an image"
+            });
+        }
+
+        const fileExtension = req.file.mimetype.split("/")[1];
+
+        const fileName = `profile-photos/${req.user.id}/${crypto.randomUUID()}.${fileExtension}`;
+
+        const command = new PutObjectCommand({
+            Bucket: process.env.AWS_S3_BUCKET_NAME,
+            Key: fileName,
+            Body: req.file.buffer,
+            ContentType: req.file.mimetype
+        });
+
+        await s3.send(command);
+
+        const updatedUser = await User.findByIdAndUpdate(
+            req.user.id,
+            {
+                profilePhotoKey: fileName
+            },
+            {
+                new: true
+            }
+        ).select("-password");
+
+        if (!updatedUser) {
+            return res.status(404).json({
+                success: false,
+                message: "user not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Profile photo uploaded successfully",
+            imageKey: fileName
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+const getProfilePhoto = async (req, res, next) => {
+    try {
+        const user = await User.findById(req.user.id);
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "user not found"
+            });
+        }
+
+        if (!user.profilePhotoKey) {
+            return res.status(404).json({
+                success: false,
+                message: "Profile photo not found"
+            });
+        }
+
+        const command = new GetObjectCommand({
+            Bucket: process.env.AWS_S3_BUCKET_NAME,
+            Key: user.profilePhotoKey
+        });
+
+        const imageUrl = await getSignedUrl(s3, command, {
+            expiresIn: 3600
+        });
+
+        res.status(200).json({
+            success: true,
+            message: "Profile photo retrieved successfully",
+            imageUrl
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+module.exports = {getusers, getuserbyId, updateuserprofile,uploadProfilePhoto, getProfilePhoto};
