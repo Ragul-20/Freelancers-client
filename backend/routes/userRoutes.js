@@ -1,4 +1,3 @@
-
 const express = require("express");
 const router = express.Router();
 
@@ -8,7 +7,7 @@ const {
     updateuserprofile,
     uploadProfilePhoto,
     getProfilePhoto
-} = require("../userController");
+} = require("../controller/userController");
 
 const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/rolemiddleware");
