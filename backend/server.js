@@ -11,10 +11,18 @@ const errormiddleware = require("./middleware/errorhandlingmiddleware");
 const ratelimitmiddleware = require("./middleware/ratelimitmiddleware");
 const app = express();
 
+app.set("trust proxy", 1);
 app.use(cors());
 app.use(express.json());
 
-connectDB();
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        next(error);
+    }
+});
 
 app.use(ratelimitmiddleware);
 app.use("/api/auth", authRoutes);
@@ -22,6 +30,16 @@ app.use("/api/users", userRoutes);
 
 app.use(errormiddleware);
 
-app.listen(5001, () => {
-    console.log("Server is running on port 5001");
-});
+const PORT = process.env.PORT || 5001;
+
+if (process.env.VERCEL !== "1" && require.main === module) {
+    connectDB().catch((error) => {
+        console.error("MongoDB connection error:", error.message);
+    });
+
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
+}
+
+module.exports = app;

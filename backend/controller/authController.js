@@ -5,16 +5,32 @@ const JWT = require("jsonwebtoken");
 
 const registerUser = async (req, res, next) => {
     try {
-        const { name, email, password, age, role, skills, experience, portfolio } = req.body;
+        const { name, email, password, age, role, skills, experience, portfolio } = req.body || {};
 
-        if (!name || !email || !password || age == null || !role) {
+        if (!name || !email || !password || age == null || age === "" || !role) {
             return res.status(400).json({
                 success: false,
                 message: "All required fields must be provided"
             });
         }
 
-        const existingUser = await User.findOne({ email });
+        if (typeof password !== "string" || password.length < 8) {
+            return res.status(400).json({
+                success: false,
+                message: "Password must be at least 8 characters"
+            });
+        }
+
+        const numericAge = Number(age);
+        if (!Number.isFinite(numericAge)) {
+            return res.status(400).json({
+                success: false,
+                message: "Valid age is required"
+            });
+        }
+
+        const normalizedEmail = String(email).trim().toLowerCase();
+        const existingUser = await User.findOne({ email: normalizedEmail });
 
         if (existingUser) {
             return res.status(409).json({
@@ -34,9 +50,9 @@ const registerUser = async (req, res, next) => {
 
         const data = new User({
             name,
-            email,
+            email: normalizedEmail,
             password: hashedPassword,
-            age,
+            age: numericAge,
             role,
             skills,
             experience,
@@ -71,9 +87,17 @@ const registerUser = async (req, res, next) => {
 
 const loginUser = async (req, res, next) => {
     try {
-        const { email, password, role } = req.body;
+        const { email, password, role } = req.body || {};
 
-        const user = await User.findOne({ email, role });
+        if (!email || !password || !role) {
+            return res.status(400).json({
+                success: false,
+                message: "Email, password, and role are required"
+            });
+        }
+
+        const normalizedEmail = String(email).trim().toLowerCase();
+        const user = await User.findOne({ email: normalizedEmail, role });
 
         if (!user) {
             return res.status(404).json({

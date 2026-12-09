@@ -55,7 +55,7 @@ const getuserbyId = async (req, res) => {
 
 const updateuserprofile = async (req, res, next) => {
     try {
-        const { name, email, age } = req.body;
+        const { name, email, age } = req.body || {};
 
         const update = {};
 

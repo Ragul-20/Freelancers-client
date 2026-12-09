@@ -1,5 +1,5 @@
 require("dotenv").config()
-const{putObjectCommand,DeleteOdjectCommand}=require("@aws-sdk/client-s3")
+const { PutObjectCommand, DeleteObjectCommand } = require("@aws-sdk/client-s3");
 const s3=require("./config/s3");
 const testConnection=async()=>{
     const key="connection-test.txt";

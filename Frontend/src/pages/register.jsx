@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate } from "react-router-dom";
-import { registerSchema } from "../components/forschema/registerSchema";
+import { useNavigate, Link } from "react-router-dom";
+import { registerSchema } from "../components/forSchema/registerSchema";
 import API from "../components/api";
 function Register() {
     const navigate = useNavigate();
@@ -28,6 +28,7 @@ function Register() {
         } catch (error) {
             console.log("Error:", error.response?.data);
             console.log("Status:", error.response?.status);
+            alert(error.response?.data?.message || "Registration failed");
 }
     }
 
@@ -110,7 +111,7 @@ function Register() {
                 </button>
 
                 <p className="text-center text-sm text-gray-500">
-                    Already have an account? <a href="/login" className="text-red-600 font-semibold">Login</a>
+                    Already have an account? <Link to="/" className="text-red-600 font-semibold">Login</Link>
                 </p>
 
             </form>

@@ -1,6 +1,6 @@
 
 import './App.css'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 
 import Login from './pages/login'
 import Register from './pages/register'
@@ -32,6 +32,7 @@ function App() {
         <BrowserRouter>
             <Routes>
                 <Route path="/" element={<Login />} />
+                <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
 
                 <Route path="/admin/dashboard" element={<AdminDashboard />} />
@@ -40,6 +41,7 @@ function App() {
                 <Route path="/admin/settings" element={<AdminSettings />} />
 
                 <Route path="/client" element={<ClientLayout />}>
+                    <Route index element={<Navigate to="dashboard" replace />} />
                     <Route path="dashboard" element={<ClientDashboard />} />
                     <Route path="projects" element={<ClientProjects />} />
                     <Route path="payments" element={<ClientPayments />} />
@@ -49,6 +51,7 @@ function App() {
                 </Route>
 
                 <Route path="/freelancer" element={<FreelancerLayout />}>
+                    <Route index element={<Navigate to="dashboard" replace />} />
                     <Route path="dashboard" element={<FreelancerDashboard />} />
                     <Route path="projects" element={<FreelancerProjects />} />
                     <Route path="payments" element={<FreelancerPayments />} />

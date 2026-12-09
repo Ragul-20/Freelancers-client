@@ -39,7 +39,7 @@ function Login() {
     } catch (error) {
     console.log("Error:", error.response?.data);
     console.log("Status:", error.response?.status);
-
+    alert(error.response?.data?.message || "Login failed");
     }
   }
 
