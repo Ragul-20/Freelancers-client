@@ -1,3 +1,4 @@
+
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
@@ -9,10 +10,27 @@ const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
 const ratelimitmiddleware = require("./middleware/ratelimitmiddleware");
+
 const app = express();
 
 app.set("trust proxy", 1);
-app.use(cors());
+
+const allowedOrigins = [
+    "http://localhost:5173",
+    process.env.CLIENT_URL
+].filter(Boolean);
+
+app.use(cors({
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true
+}));
+
 app.use(express.json());
 
 app.use(async (req, res, next) => {
@@ -25,6 +43,7 @@ app.use(async (req, res, next) => {
 });
 
 app.use(ratelimitmiddleware);
+
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 
