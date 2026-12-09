@@ -10,11 +10,14 @@ const errormiddleware = require("./middleware/errorhandlingmiddleware");
 const apiLimiter = require("./middleware/ratelimitmiddleware");
 
 const app = express();
+
 app.set("trust proxy", 1);
+
 const allowedOrigins = [
     "http://localhost:5173",
     process.env.CLIENT_URL?.replace(/\/+$/, "")
 ].filter(Boolean);
+
 app.use(
     cors({
         origin: (origin, callback) => {
@@ -27,10 +30,17 @@ app.use(
         credentials: true
     })
 );
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(apiLimiter);
 
+app.get("/", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Freelancers Backend is running successfully!"
+    });
+});
 app.use(async (req, res, next) => {
     try {
         await connectDB();
@@ -39,9 +49,11 @@ app.use(async (req, res, next) => {
         next(error);
     }
 });
+
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use(errormiddleware);
+
 if (require.main === module && process.env.VERCEL !== "1") {
     const PORT = process.env.PORT || 5001;
 
@@ -49,4 +61,5 @@ if (require.main === module && process.env.VERCEL !== "1") {
         console.log(`Server running on port ${PORT}`);
     });
 }
+
 module.exports = app;
