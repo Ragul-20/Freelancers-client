@@ -15,8 +15,13 @@ app.set("trust proxy", 1);
 
 const allowedOrigins = [
     "http://localhost:5173",
-    process.env.CLIENT_URL?.replace(/\/+$/, "")
-].filter(Boolean);
+    "https://freelancers-client-5rwgm5akx-raguls-projects-ee1ba161.vercel.app",
+    "https://freelancers-client.vercel.app",
+    process.env.CLIENT_URL || "",
+    ...(process.env.CLIENT_URLS || "").split(",")
+]
+    .filter(Boolean)
+    .map(origin => origin.trim().replace(/\/+$/, ""));
 
 app.use(
     cors({
@@ -25,16 +30,18 @@ app.use(
                 return callback(null, true);
             }
 
+            console.log("Blocked CORS origin:", origin);
             return callback(new Error("Not allowed by CORS"));
         },
-        credentials: true
+        credentials: true,
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allowedHeaders: ["Content-Type", "Authorization"]
     })
 );
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(apiLimiter);
-
 app.get("/", (req, res) => {
     res.status(200).json({
         success: true,
@@ -49,11 +56,9 @@ app.use(async (req, res, next) => {
         next(error);
     }
 });
-
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use(errormiddleware);
-
 if (require.main === module && process.env.VERCEL !== "1") {
     const PORT = process.env.PORT || 5001;
 
