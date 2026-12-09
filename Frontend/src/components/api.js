@@ -1,7 +1,14 @@
+
 import axios from "axios";
 
+const apiUrl = import.meta.env.VITE_API_URL?.replace(/\/+$/, "");
+
+if (!apiUrl && !import.meta.env.DEV) {
+    throw new Error("VITE_API_URL is missing in production.");
+}
+
 const API = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:5001" : "")
+    baseURL: apiUrl || "http://localhost:5001"
 });
 
 API.interceptors.request.use((config) => {
