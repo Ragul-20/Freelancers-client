@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const express = require("express");
@@ -42,12 +43,14 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(apiLimiter);
+
 app.get("/", (req, res) => {
     res.status(200).json({
         success: true,
         message: "Freelancers Backend is running successfully!"
     });
 });
+
 app.use(async (req, res, next) => {
     try {
         await connectDB();
@@ -56,9 +59,12 @@ app.use(async (req, res, next) => {
         next(error);
     }
 });
+
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+
 app.use(errormiddleware);
+
 if (require.main === module && process.env.VERCEL !== "1") {
     const PORT = process.env.PORT || 5001;
 

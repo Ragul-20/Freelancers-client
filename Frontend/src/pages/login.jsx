@@ -80,7 +80,7 @@ function Login() {
           </label>
 
           <button type="submit" className="w-full bg-red-500 text-white p-2 rounded hover:bg-red-600">
-            Login
+            Login.
           </button>
 
         </form>
